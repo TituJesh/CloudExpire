@@ -222,6 +222,12 @@ aws lambda update-function-code `
 
 ---
 
+## Verification
+
+- **EC2 Termination (Verified):** End-to-end EC2 termination has been tested and confirmed working on AWS. When `CLOUDEXPIRE_ALLOW_EC2_TERMINATION=true`, the cleanup Lambda detects expired DynamoDB records, validates ownership tags (`Project=CloudExpire`, `ManagedBy=CloudExpire`, `ResourceId`), terminates the EC2 instance, and reconciles the resource status to `CLEANED`.
+
+---
+
 ## Project Structure
 
 ```text
